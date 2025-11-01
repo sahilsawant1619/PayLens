@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardElevation="0dp"
+    app:cardUseCompatPadding="true"> <!-- Adds some padding between cards -->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="108dp"
+        android:padding="16dp">
+
+        <!-- Transaction Type Icon -->
+        <ImageView
+            android:id="@+id/image_transaction_type"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/transaction_type_icon_description"
+            android:src="@drawable/ic_arrow_downward"
+            app:layout_constraintBottom_toBottomOf="@+id/text_transaction_date"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" /> <!-- Constrain bottom to date -->
+
+        <!-- Transaction Description -->
+        <TextView
+            android:id="@+id/text_transaction_description"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            android:textAppearance="?attr/textAppearanceListItem"
+            app:layout_constraintEnd_toStartOf="@id/text_transaction_amount"
+            app:layout_constraintStart_toEndOf="@id/image_transaction_type"
+            app:layout_constraintTop_toTopOf="@id/image_transaction_type"
+            tools:text="Coffee at Starbucks" />
+
+        <!-- Transaction Category -->
+        <TextView
+            android:id="@+id/text_transaction_category"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:textAppearance="?attr/textAppearanceCaption"
+            app:layout_constraintEnd_toStartOf="@id/text_transaction_amount"
+            app:layout_constraintStart_toEndOf="@id/image_transaction_type"
+            app:layout_constraintTop_toBottomOf="@id/text_transaction_description"
+            tools:text="Food &amp; Drink" />
+
+        <!-- Transaction Date -->
+        <TextView
+            android:id="@+id/text_transaction_date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:textAppearance="?attr/textAppearanceCaption"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/text_transaction_amount"
+            app:layout_constraintStart_toEndOf="@id/image_transaction_type"
+            app:layout_constraintTop_toBottomOf="@id/text_transaction_category"
+            tools:text="Oct 26, 2023" />
+
+        <!-- Edit Icon -->
+
+        <!-- Transaction Amount -->
+
+        <ImageView
+            android:id="@+id/image_edit_transaction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="-8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/edit_transaction_icon_description"
+            android:padding="8dp"
+            android:src="@drawable/ic_edit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:translationY="-12dp"
+            app:layout_constraintVertical_bias="0.0" />
+
+        <TextView
+            android:id="@+id/text_transaction_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:textAppearance="?attr/textAppearanceListItem"
+            android:textStyle="bold|normal"
+            app:layout_constraintBottom_toBottomOf="@id/text_transaction_category"
+            app:layout_constraintEnd_toStartOf="@id/image_edit_transaction"
+            app:layout_constraintTop_toTopOf="@id/text_transaction_description"
+            tools:text="₹5.75" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>

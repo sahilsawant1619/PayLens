@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Color when item is selected (checked) -->
+    <item android:color="@color/app_primary_accent" android:state_checked="true" />
+    <!-- Default color for item (not checked) -->
+    <item android:color="@color/medium_grey_text" android:state_checked="false"/>
+
+<!-- ... other colors ... -->
+
+</selector>

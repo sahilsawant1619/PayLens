@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HomeFragment"> <!-- Assuming .HomeFragment or your actual fragment class -->
+
+    <!-- "Today's Spend" Card - MODIFIED SECTION -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_today_spend"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:cardElevation="4dp"
+        app:cardCornerRadius="12dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent">
+
+    <!-- CHANGED: LinearLayout to ConstraintLayout for more flexible positioning -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/today_spend_card_content_layout"
+            android:layout_width="match_parent"
+            android:layout_height="102dp"
+            android:padding="16dp">
+
+
+            <TextView
+                android:id="@+id/text_today_spend_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/home_today_spend_title"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                app:layout_constraintEnd_toStartOf="@+id/image_icon_cycler"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" /> <!-- ADDED: Margin between text and image -->
+
+            <!-- ADDED: ImageView for cycling icons -->
+            <TextView
+                android:id="@+id/text_todays_spend_amount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="8dp"
+                android:text="@string/home_default_spend_amount"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="?attr/colorPrimary"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/image_icon_cycler"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_today_spend_title"
+                app:layout_constraintVertical_bias="1.0" />
+
+            <ImageView
+                android:id="@+id/image_icon_cycler"
+                android:layout_width="85dp"
+                android:layout_height="70dp"
+                android:contentDescription="@string/home_cycling_icon_description"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_coin"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+            <!-- END OF ADDED ImageView -->
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- END OF CHANGED ConstraintLayout -->
+
+    </com.google.android.material.card.MaterialCardView>
+    <!-- END OF "Today's Spend" Card MODIFIED SECTION -->
+
+    <!-- Optional: Filter/Search (can be simple EditText for now) -->
+    <!-- We'll keep this hidden for now to simplify -->
+   <EditText
+android:id="@+id/et_search_transactions"
+android:layout_width="0dp"
+android:layout_height="wrap_content"
+android:layout_marginHorizontal="16dp"
+android:layout_marginTop="8dp"
+android:hint="@string/home_search_transactions_hint"
+android:inputType="text"
+app:layout_constraintTop_toBottomOf="@id/card_today_spend"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent"
+android:autofillHints="text"
+tools:ignore="Autofill"
+android:visibility="gone"/> <!-- Keep it gone for now -->
+
+    <!-- List of Today’s Transactions -->
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+android:id="@+id/swipe_refresh_layout"
+android:layout_width="0dp"
+android:layout_height="0dp"
+android:layout_marginTop="8dp"
+app:layout_constraintBottom_toBottomOf="parent"
+app:layout_constraintEnd_toEndOf="parent"
+app:layout_constraintHorizontal_bias="0.0"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintTop_toBottomOf="@id/et_search_transactions"
+app:layout_constraintVertical_bias="0.0">
+
+<androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/recycler_view_transactions"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:listitem="@layout/item_transaction_home" />
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+<com.airbnb.lottie.LottieAnimationView
+android:id="@+id/lottie_empty_state"
+android:layout_width="200dp"
+android:layout_height="200dp"
+app:lottie_rawRes="@raw/your_empty_animation"
+app:lottie_autoPlay="true"
+app:lottie_loop="true"
+android:visibility="gone"
+    app:layout_constraintTop_toTopOf="@id/swipe_refresh_layout"
+    app:layout_constraintBottom_toBottomOf="@id/swipe_refresh_layout"
+    app:layout_constraintStart_toStartOf="@id/swipe_refresh_layout"
+    app:layout_constraintEnd_toEndOf="@id/swipe_refresh_layout"/>
+
+    <!-- Floating Action Button (+) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add_expense"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_add"
+        android:contentDescription="@string/home_fab_add_expense_description"
+    app:tint="@android:color/black"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>

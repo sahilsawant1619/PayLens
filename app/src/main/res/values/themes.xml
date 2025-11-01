@@ -1,0 +1,59 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.PayLens" parent="Theme.Material3.DayNight.NoActionBar">
+
+
+
+        <!-- Primary brand color. Used for selected item tint in BottomNavigationView -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSecondaryVariant">@color/teal_700</item>
+
+        <item name="android:statusBarColor" tools:targetApi="l" tools:ignore="ObsoleteSdkInt">?attr/colorPrimaryVariant</item>
+
+
+
+        <item name="colorError">@color/red_600</item>
+        <item name="colorOnError">@color/white</item>
+
+
+        <item name="android:windowBackground">@color/white</item> <!-- Or @color/activity_background if you define one -->
+
+        <!-- Surface colors are crucial for component backgrounds like BottomNavigationView -->
+        <!-- Use these for backgrounds of cards, dialogs, bottom sheets, BottomNav, etc. -->
+        <item name="colorSurface">@color/white</item> <!-- A slightly off-white or light grey -->
+        <item name="colorOnSurface">@color/black</item> <!-- Text/icon color on a 'surface' -->
+
+
+
+
+        <!-- For varied surfaces if needed (e.g., slightly different background shades) -->
+        <item name="colorSurfaceVariant">@color/grey_200</item> <!-- Define @color/grey_200 -->
+        <item name="colorOnSurfaceVariant">@color/black</item>
+
+        <!-- Outline color for components like TextFields -->
+        <item name="colorOutline">@color/grey_500</item> <!-- Define @color/grey_500 -->
+
+        <!-- Status bar color (optional, M3 handles this well by default) -->
+        <!-- <item name="android:statusBarColor">?attr/colorSurface</item> -->
+        <!-- <item name="android:windowLightStatusBar" tools:targetApi="m">true</item> --> <!-- For light status bar icons -->
+    </style>
+
+    <style name="Theme.PayLens" parent="Base.Theme.PayLens" />
+
+    <!-- Splash Screen Theme -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/indigo_500</item> <!-- Make sure @color/indigo_500 exists -->
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_round</item>
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+        <item name="postSplashScreenTheme">@style/Theme.PayLens</item>
+    </style>
+
+
+
+</resources>

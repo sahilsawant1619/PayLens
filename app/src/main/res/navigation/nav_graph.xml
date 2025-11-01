@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.rosax.paylens.HomeFragment"
+        android:label="@string/home_fragment_label"
+        tools:layout="@layout/fragment_home" >
+
+    <action
+        android:id="@+id/action_homeFragment_to_addTransactionFragment"
+        app:destination="@id/navigation_add_transaction" />
+
+</fragment>
+
+    <fragment
+        android:id="@+id/navigation_summary"
+        android:name="com.rosax.paylens.SummaryFragment"
+        android:label="@string/summary_fragment_label"
+        tools:layout="@layout/fragment_summary" />
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.rosax.paylens.SettingsFragment"
+        android:label="@string/settings_fragment_label"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/navigation_add_transaction"
+        android:name="com.rosax.paylens.AddTransactionFragment"
+        android:label="Add Transaction"
+        tools:layout="@layout/fragment_add_transaction" />
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.rosax.paylens.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_addTransactionFragment"
+            app:destination="@id/addTransactionFragment" />
+        <!-- Add other actions if needed -->
+    </fragment>
+
+    <fragment
+        android:id="@+id/addTransactionFragment"
+        android:name="com.rosax.paylens.AddTransactionFragment"
+        android:label="fragment_add_transaction"
+        tools:layout="@layout/fragment_add_transaction" >
+        <argument
+            android:name="transactionId"
+            app:argType="long"
+            android:defaultValue="-1L" /> <!-- -1L indicates new transaction mode -->
+    </fragment>
+</navigation>

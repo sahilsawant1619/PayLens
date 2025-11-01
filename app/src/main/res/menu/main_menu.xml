@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/menu_search_title"
+    app:showAsAction="ifRoom|collapseActionView"
+    app:actionViewClass="androidx.appcompat.widget.SearchView" />
+
+    <!-- Optional: Placeholder for a profile item if you want it in the same menu -->
+    <!-- You might handle the profile picture differently, e.g., directly in the Toolbar layout -->
+    <item
+        android:id="@+id/action_profile"
+        android:icon="@drawable/ic_account_circle"
+    android:title="@string/menu_profile_title"
+    app:showAsAction="ifRoom" />
+
+</menu>

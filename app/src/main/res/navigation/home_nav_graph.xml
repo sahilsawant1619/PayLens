@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/home_nav_graph"
+    app:startDestination="@id/homeBaseFragment"> <!-- A new base fragment or placeholder -->
+
+    <!-- This is a placeholder fragment that will be the actual content of HomeFragment's NavHost -->
+    <!-- You might not even need a separate class for it if HomeFragment's main UI is simple -->
+    <!-- and the NavHostFragment just swaps out AddTransactionFragment -->
+    <fragment
+        android:id="@+id/homeBaseFragment"
+        android:name="com.rosax.paylens.HomeBaseContentFragment"
+    android:label="Home Content"
+    tools:layout="@layout/fragment_home_base_content">
+    <action
+        android:id="@+id/action_homeBaseContentFragment_to_addTransactionFragment"
+        app:destination="@id/addTransactionFragment_in_home_nav" />
+</fragment>
+
+<fragment
+android:id="@+id/addTransactionFragment_in_home_nav"
+android:name="com.rosax.paylens.AddTransactionFragment"
+android:label="Add Transaction"
+tools:layout="@layout/fragment_add_transaction">
+<argument
+    android:name="transactionId"
+    app:argType="long"
+    android:defaultValue="-1L" />
+</fragment>
+    </navigation>
